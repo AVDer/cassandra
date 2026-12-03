@@ -30,7 +30,7 @@ class TestDataFeeder:
 
     def add_accounts(self):
         global accounts_number
-        with open(os.path.join(os.path.dirname(__file__), "test_accounts.json"), "r") as file:
+        with open(os.path.join(os.path.dirname(__file__), "../test_data/test_accounts.json"), "r") as file:
             accounts = json.load(file)
         
         connection = sqlite3.connect(self.DB_FILE)
@@ -58,7 +58,7 @@ class TestDataFeeder:
         connection.close()
 
     def print_test_moms(self):
-        with open(os.path.join(os.path.dirname(__file__), "test_moms.json"), "r") as file:
+        with open(os.path.join(os.path.dirname(__file__), "../test_data/test_moms.json"), "r") as file:
             moms = json.load(file)
             print(moms)
 
@@ -69,5 +69,5 @@ class TestDataFeeder:
 
 data_feeder = TestDataFeeder()
 # data_feeder.fill_with_data()
-# data_feeder.clear_database()
-data_feeder.print_test_moms()
+data_feeder.clear_database()
+# data_feeder.print_test_moms()
