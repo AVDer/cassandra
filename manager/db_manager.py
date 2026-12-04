@@ -1,6 +1,9 @@
 import sqlite3
 
-from ..composition.data_structures import Mom
+import sys
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from models.data_structures import Mom
 
 class DbManager:
 
@@ -24,8 +27,10 @@ class DbManager:
     def add_mom(self, mom: Mom):
         connection = sqlite3.connect(self.DB_FILE)
         cursor = connection.cursor()
-                
-        cursor.execute(f"INSERT INTO notes (date, title, text) VALUES ('{mom.meeting_date}', '{mom.title}', '{mom.text}')")
+
+        command = f"INSERT INTO notes (date, title, text) VALUES ('{mom.meeting_date}', '{mom.title}', '{mom.text}')"
+        print("Add MoM:" + command)
+        cursor.execute(command)
 
         connection.commit()
         connection.close()

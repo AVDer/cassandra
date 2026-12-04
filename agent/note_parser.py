@@ -1,11 +1,14 @@
 import dotenv
 import json
 import os
+import sys
 
 from datetime import datetime
 from openai import OpenAI
 
-from ..composition.data_structures import Mom
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from models.data_structures import Mom
 
 
 class MomParser:
@@ -49,5 +52,8 @@ class MomParser:
 
         # print(resp.usage)
 
-        return resp.choices[0].message.content
+        parse_result = resp.choices[0].message.content
+        print("Parse result: "+ parse_result)
+
+        return Mom.model_validate_json(parse_result)
         
