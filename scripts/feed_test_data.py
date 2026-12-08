@@ -68,6 +68,7 @@ class TestDataFeeder:
         self.add_notes()
 
 data_feeder = TestDataFeeder()
-# data_feeder.fill_with_data()
 data_feeder.clear_database()
+data_feeder.add_accounts()
+# data_feeder.fill_with_data()
 # data_feeder.print_test_moms()

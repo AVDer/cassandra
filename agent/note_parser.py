@@ -36,7 +36,7 @@ class MomParser:
         self.NOTE_CONVERT_PROMPT += ("Accounts list is: " + ", ".join(accounts))
 
 
-    def parse(self, mom_text: str):
+    def parse(self, mom_text: str) -> Mom:
         messages = [
             {"role": "system", "content": self.SYSTEM_PROMPT},
             {"role": "user", "content": self.NOTE_CONVERT_PROMPT}

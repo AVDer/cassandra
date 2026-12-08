@@ -1,13 +1,29 @@
+import os
+import sys
+import json
+
 from note_parser import MomParser
 from manager.db_manager import DbManager
 
+from pathlib import Path
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from models.data_structures import Mom
+
 parser = MomParser()
 
-result = parser.parse("venus call 18/11\nthey want the playlist sync fixed before xmas, otherwise escalation. Marta will send crash logs tmrw. we need to check if it's the same bug as last month -> Andrii")
+'''
+with open(os.path.join(os.path.dirname(__file__), "../test_data/test_moms.json"), "r") as file:
+    moms = json.load(file)        
+    for mom in moms:
+        result = parser.parse(mom)
+        print(result)
+'''
 
 db_manager = DbManager()
 
-db_manager.clear_database
-db_manager.add_mom(result)
+db_manager.clear_moms()
 
-print(result)
+with open(os.path.join(os.path.dirname(__file__), "../test_data/test_parsed_moms.json"), "r") as file:
+    moms = json.load(file)        
+    for mom in moms:
+        db_manager.add_mom(Mom.model_validate_json(json.dumps(mom)))

@@ -1,0 +1,170 @@
+[
+   {
+      "title":"Meeting Minutes",
+      "meeting_date":"2026-11-18",
+      "account":"Venus",
+      "text":"Call on 18/11: Venus",
+      "action_items":[
+         {
+            "assignee":"Marta",
+            "text":"Send crash logs tomorrow"
+         },
+         {
+            "assignee":"Andrii",
+            "text":"Check if the bug is the same as last month"
+         }
+      ]
+   },
+   {
+      "title":"Meeting Minutes",
+      "meeting_date":"2026-11-03",
+      "account":"Earth",
+      "text":"Discussed the voice control delays. Earth says it's about 2 sec on their side, we measured under 1. Agreed to compare test setups.",
+      "action_items":[
+         {
+            "assignee":"AI",
+            "text":"Share our test config"
+         },
+         {
+            "assignee":"Earth (Jens)",
+            "text":"Send their network setup by Friday"
+         }
+      ]
+   },
+   {
+      "title":"Meeting Minutes",
+      "meeting_date":"2026-05-11",
+      "account":"Jupiter",
+      "text":"nothing new really. still waiting for their spec for the rear seat screens. Pinged Olga again.",
+      "action_items":[
+         {
+            "assignee":"Olga",
+            "text":"Follow up on rear seat screens spec request"
+         }
+      ]
+   },
+   {
+      "title":"Meeting Minutes",
+      "meeting_date":"2026-11-07",
+      "account":"Saturn",
+      "text":"Meeting with Saturn, Nov 7th",
+      "action_items":[
+         {
+            "assignee":"me",
+            "text":"book travel for the demo"
+         },
+         {
+            "assignee":"legal",
+            "text":"send the contract"
+         }
+      ]
+   },
+   {
+      "title":"Meeting Minutes",
+      "meeting_date":"1011-01-20",
+      "account":"Neptune",
+      "text":"Short call. Neptune is happy with the last release, no open bugs. Next call in January.",
+      "action_items":[
+         {
+            "assignee":"Neptune",
+            "text":"Confirm no open bugs from the last release."
+         },
+         {
+            "assignee":"Neptune",
+            "text":"Schedule next call for January 2026."
+         }
+      ]
+   },
+   {
+      "title":"Meeting Minutes",
+      "meeting_date":"2026-11-11",
+      "account":"Mercury",
+      "text":"radio app crashes when switching FM->DAB. reproducible on their side 100%. Pieter sends video + logs today. QA to look at it asap, high prio",
+      "action_items":[
+         {
+            "assignee":"Pieter",
+            "text":"send video + logs"
+         },
+         {
+            "assignee":"QA",
+            "text":"review issue asap"
+         }
+      ]
+   },
+   {
+      "title":"Uranus Kickoff",
+      "meeting_date":"1311-11-20",
+      "account":"Uranus",
+      "text":"Uranus wants to integrate our media framework into their new platform. Timeline is tight, SOP is end of 2027.",
+      "action_items":[
+         {
+            "assignee":"Uranus",
+            "text":"Shares the platform docs"
+         },
+         {
+            "assignee":"Paul",
+            "text":"Prepares a rough integration plan by 27.11."
+         }
+      ]
+   },
+   {
+      "title":"Meeting Minutes",
+      "meeting_date":"2026-11-17",
+      "account":"Mars",
+      "text":"call w/ Mars on the 17th (Nov)\nBT stuttering - logs received, Andrii looking at it. podcasts still not approved on their side.",
+      "action_items":[
+         {
+            "assignee":"Andrii",
+            "text":"Review BT stuttering logs"
+         },
+         {
+            "assignee":"N/A",
+            "text":"Podcasts approval pending on Mars side"
+         }
+      ]
+   },
+   {
+      "title":"Meeting Minutes",
+      "meeting_date":"1911-12-20",
+      "account":"Jupiter",
+      "text":"Finally got the rear seat spec. Looks like they want 3 screens instead of 2, which changes the estimate.",
+      "action_items":[
+         {
+            "assignee":"Paul",
+            "text":"re-estimate effort -> Paul, next week"
+         },
+         {
+            "assignee":"Olga",
+            "text":"ask Olga whether the 3rd screen is optional"
+         }
+      ]
+   },
+   {
+      "title":"Meeting Minutes",
+      "meeting_date":"2026-11-20",
+      "account":"Earth",
+      "text":"Test setups compared, they were using wifi hotspot, that explains the delay. closed.",
+      "action_items":[
+         {
+            "assignee":"N/A",
+            "text":"Investigate and resolve the delay caused by WiFi hotspot usage in test setups."
+         }
+      ]
+   },
+   {
+      "title":"Saturn / Venus Joint Meeting",
+      "meeting_date":"2026-11-24",
+      "account":"Saturn",
+      "text":"Both use the same head unit supplier so we discussed the shared firmware issue together. Venus playlist sync bug seems related.",
+      "action_items":[
+         {
+            "assignee":"AI Andrii",
+            "text":"Check if one fix covers both (shared firmware issue and Venus playlist sync bug)"
+         },
+         {
+            "assignee":"AI Saturn",
+            "text":"Confirm demo date (still open)"
+         }
+      ]
+   }
+]
