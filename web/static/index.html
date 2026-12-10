@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cassandra MoM</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <h1>Meeting minutes</h1>
+
+    <div id="message" class="message" hidden></div>
+
+    <!-- Step 1: input -->
+    <section id="input-step" class="card">
+      <h2>1. Raw MoM</h2>
+      <label class="file-label">
+        Upload file (.txt, .md)
+        <input type="file" id="file-input" accept=".txt,.md,text/plain,text/markdown">
+      </label>
+      <label for="raw-text">…or paste the text</label>
+      <textarea id="raw-text" rows="10" placeholder="Paste meeting notes here"></textarea>
+      <div class="actions">
+        <button id="parse-btn" class="primary" type="button">
+          <span class="spinner" hidden></span>
+          <span class="label">Parse</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Step 2: review -->
+    <form id="review-form" class="card" hidden novalidate>
+      <h2>2. Review &amp; edit</h2>
+
+      <div class="grid">
+        <label>Title
+          <input type="text" name="title" required>
+        </label>
+        <label>Meeting date
+          <input type="date" name="meeting_date" required>
+        </label>
+        <label>Account
+          <select name="account" required>
+            <option value="">Select account…</option>
+          </select>
+          <small id="account-hint" class="hint" hidden></small>
+        </label>
+      </div>
+
+      <label>Minutes
+        <textarea name="text" rows="6" required class="autogrow"></textarea>
+      </label>
+
+      <fieldset>
+        <legend>Action items</legend>
+        <table id="ai-table">
+          <thead>
+            <tr><th class="col-assignee">Assignee</th><th>Action</th><th class="col-remove"></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p id="ai-empty" class="muted">No action items.</p>
+        <button type="button" id="add-ai-btn">+ Add action item</button>
+      </fieldset>
+
+      <div class="actions">
+        <button type="button" id="discard-btn">Discard / start over</button>
+        <button type="submit" id="save-btn" class="primary">Confirm &amp; save</button>
+      </div>
+    </form>
+  </main>
+
+  <template id="ai-row">
+    <tr>
+      <td><input type="text" name="assignee" required></td>
+      <td><textarea name="ai_text" rows="1" required class="autogrow"></textarea></td>
+      <td><button type="button" class="remove" title="Remove">✕</button></td>
+    </tr>
+  </template>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

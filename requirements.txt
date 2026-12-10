@@ -1,0 +1,9 @@
+openai==3.60.0
+pydantic==2.14.4
+SQLAlchemy==2.1.10
+qdrant-client==1.20.0
+python-dotenv==1.2.4
+fastapi==0.166.0
+uvicorn[standard]==0.56.0
+Faker==40.63.0
+lorem-text==3.0

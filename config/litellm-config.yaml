@@ -7,3 +7,7 @@ model_list:
   litellm_params:
     model: ollama/nomic-embed-text:latest
     api_base: "http://192.168.1.49:11345"
+- model_name: inkling
+  litellm_params:
+    model: ollama/inkling-2-mini:latest
+    api_base: "http://192.168.1.49:11345"
