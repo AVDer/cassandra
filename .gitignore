@@ -222,5 +222,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-#Qdrant
+# Qdrant
 data/qdrant/
+
+# Working database
+data/work.db

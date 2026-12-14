@@ -13,7 +13,8 @@ from models.data_structures import Mom
 
 class MomParser:
     #MODEL_NAME = "chat"
-    MODEL_NAME = "inkling"
+    #MODEL_NAME = "inkling"
+    MODEL_NAME = "orin"
 
     SYSTEM_PROMPT = (
         "You are a sales administrator. You receive raw, messy meeting minutes (MoMs) "
@@ -65,7 +66,8 @@ Raw MoM:
             model=self.MODEL_NAME,
             messages=messages,
             response_format=Mom,
-            stop=["<|content_model_end_sampling|>"]
+            # The stop token is specific to the inkling model.
+            stop=["<|content_model_end_sampling|>"] if self.MODEL_NAME == "inkling" else None,
         )
 
         message = resp.choices[0].message

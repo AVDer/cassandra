@@ -1,169 +1,160 @@
 [
    {
-      "title":"Meeting Minutes",
-      "meeting_date":"2026-11-18",
-      "account":"Venus",
-      "text":"Call on 18/11: Venus",
-      "action_items":[
+      "title": "Venus - call",
+      "meeting_date": "2026-11-18",
+      "account": "Venus",
+      "text": "Call with the account Venus on 18 November 2026. The main topic of the discussion was the playlist synchronization problem: the customer has made it clear that they want the playlist sync issue to be fixed before Christmas. They stated that if the fix is not delivered by that deadline, they will escalate the issue. Marta will send over the crash logs related to the playlist sync problem tomorrow, i.e. on 19 November 2026. Once those logs are received, we need to determine whether the current incident is caused by the same bug that occurred last month (October). Checking and confirming whether this is the same bug as last month is assigned to Andrii.",
+      "action_items": [
          {
-            "assignee":"Marta",
-            "text":"Send crash logs tomorrow"
+            "assignee": "Marta",
+            "text": "Send the crash logs related to the playlist sync issue tomorrow, on 19 November 2026."
          },
          {
-            "assignee":"Andrii",
-            "text":"Check if the bug is the same as last month"
+            "assignee": "Andrii",
+            "text": "Check whether the current playlist sync issue is caused by the same bug that occurred last month (October)."
          }
       ]
    },
    {
-      "title":"Meeting Minutes",
-      "meeting_date":"2026-11-03",
-      "account":"Earth",
-      "text":"Discussed the voice control delays. Earth says it's about 2 sec on their side, we measured under 1. Agreed to compare test setups.",
-      "action_items":[
+      "title": "Earth - weekly sync",
+      "meeting_date": "2026-11-03",
+      "account": "Earth",
+      "text": "Weekly sync with the account Earth, held on 2026-11-03.\n\nThe main topic of the meeting was the delays experienced with the voice control feature. Earth reported that the voice control response takes about 2 seconds on their side. We, however, measured the same flow and got a latency of under 1 second in our environment, so there is a discrepancy of roughly one second between the two measurements. To understand where the difference comes from, both sides agreed to compare their respective test setups (measurement environment, configuration and network conditions).\n\nAction items agreed during the meeting:\n- Andrii will share our (our internal) test configuration with Earth.\n- Jens, representing Earth, will send their network setup by Friday (i.e., by 2026-11-06).\n\nOpen questions / next steps: after both test configurations and network setups have been exchanged and compared, the teams will continue the investigation into the cause of the ~2 second voice control delay reported by Earth versus our sub-1-second measurement.",
+      "action_items": [
          {
-            "assignee":"AI",
-            "text":"Share our test config"
+            "assignee": "Andrii",
+            "text": "Share our internal test configuration with Earth."
          },
          {
-            "assignee":"Earth (Jens)",
-            "text":"Send their network setup by Friday"
+            "assignee": "Jens (Earth)",
+            "text": "Send Earth's network setup by Friday, 2026-11-06."
          }
       ]
    },
    {
-      "title":"Meeting Minutes",
-      "meeting_date":"2026-05-11",
-      "account":"Jupiter",
-      "text":"nothing new really. still waiting for their spec for the rear seat screens. Pinged Olga again.",
-      "action_items":[
+      "title": "Jupiter - status / follow-up meeting",
+      "meeting_date": "2026-11-05",
+      "account": "Jupiter",
+      "text": "Meeting with / about the Jupiter account, held on 5 November (5.11). There was nothing genuinely new to report in this round - the situation has not changed since the previous discussion. The current blocker is that we are still waiting for Jupiter to send us their specification for the rear seat screens. The specification document, which would contain the technical details and requirements for the rear seat screen solution, has not yet been received from the customer side. As a follow-up, I pinged Olga again to remind her about the outstanding specification and to chase up its delivery. No other topics, problems, numbers, deadlines, decisions or open questions were raised during this meeting. Action item: follow up with Olga to obtain the rear seat screens specification from Jupiter.",
+      "action_items": [
          {
-            "assignee":"Olga",
-            "text":"Follow up on rear seat screens spec request"
+            "assignee": "N/A",
+            "text": "Follow up with Olga (pinned her again) to obtain Jupiter's outstanding specification for the rear seat screens."
          }
       ]
    },
    {
-      "title":"Meeting Minutes",
-      "meeting_date":"2026-11-07",
-      "account":"Saturn",
-      "text":"Meeting with Saturn, Nov 7th",
-      "action_items":[
+      "title": "Saturn - demo & licence renewal",
+      "meeting_date": "2026-11-07",
+      "account": "Saturn",
+      "text": "Meeting with Saturn held on 7 November (year not stated in the notes, therefore taken as 2026). Two main topics were discussed: a product demonstration and the licence renewal.\n\n1. New UI demo: Saturn asked us to give a demonstration of the new user interface (UI) at Saturn's own headquarters. The demo is planned for probably early December, although no exact date has been confirmed yet.\n\n2. Licence renewal: The licence renewal is confirmed as acceptable (\"ok\") from Saturn's side, so there is no objection on their end. The contract will go out next week.\n\nOpen points and next steps that came out of the meeting:\n- Book the travel for the demo at Saturn's headquarters - this was assigned to \"me\" (the note-taker, assignee not named further).\n- Legal is to send out the contract - this was raised as a TODO item; the individual responsible within the legal team was not named in the notes.\n\nParticipants: the meeting was held with Saturn (the customer contact is not named in the raw notes); on our side the note-taker (\"me\") is referenced, and the legal team is involved in the follow-up.",
+      "action_items": [
          {
-            "assignee":"me",
-            "text":"book travel for the demo"
+            "assignee": "N/A",
+            "text": "Book travel for the demonstration of the new UI at Saturn's headquarters, probably in early December."
          },
          {
-            "assignee":"legal",
-            "text":"send the contract"
+            "assignee": "N/A",
+            "text": "Legal to send out the licence renewal contract next week."
          }
       ]
    },
    {
-      "title":"Meeting Minutes",
-      "meeting_date":"1011-01-20",
-      "account":"Neptune",
-      "text":"Short call. Neptune is happy with the last release, no open bugs. Next call in January.",
-      "action_items":[
+      "title": "Neptune - check-in call",
+      "meeting_date": "2026-11-10",
+      "account": "Neptune",
+      "text": "Short check-in call with Neptune. Neptune confirmed that they are happy with the most recent release. There are currently no open bugs outstanding against that release. The next call is planned for January.",
+      "action_items": [
          {
-            "assignee":"Neptune",
-            "text":"Confirm no open bugs from the last release."
+            "assignee": "N/A",
+            "text": "Prepare and schedule the next Neptune call, planned for January."
+         }
+      ]
+   },
+   {
+      "title": "Mercury - issue review (radio app crash)",
+      "meeting_date": "2026-11-11",
+      "account": "Mercury",
+      "text": "Short review meeting with Mercury on 11 November (year not stated in the notes, so 2026 is assumed) about a defect in the Mercury radio application. Problem reported: the radio application crashes when the user switches the audio source from FM radio to DAB (Digital Audio Broadcasting). The crash is fully reproducible on the customer's side — they observe it in 100% of the attempts, so it is a consistent, deterministic failure rather than an intermittent one. Pieter is responsible for sending the supporting material, namely the screen recording (video) of the crash together with the technical logs, and he agreed to send both of them today, i.e. on the day of the meeting, 11 November 2026. Action item for the QA team: as soon as they receive the video and the logs from Pieter, QA must pick up the issue and start investigating/reproducing it as soon as possible. The bug has been flagged as high priority, so the analysis is expected to be treated ahead of the other items in the queue. No other topics, decisions, deadlines or open questions were recorded in these minutes.",
+      "action_items": [
+         {
+            "assignee": "Pieter",
+            "text": "Send the video recording of the FM-to-DAB crash together with the logs today (2026-11-11)."
          },
          {
-            "assignee":"Neptune",
-            "text":"Schedule next call for January 2026."
+            "assignee": "QA",
+            "text": "Take over the FM->DAB crash report and investigate it as soon as possible, as it is a high-priority issue."
          }
       ]
    },
    {
-      "title":"Meeting Minutes",
-      "meeting_date":"2026-11-11",
-      "account":"Mercury",
-      "text":"radio app crashes when switching FM->DAB. reproducible on their side 100%. Pieter sends video + logs today. QA to look at it asap, high prio",
-      "action_items":[
+      "title": "Uranus - kickoff",
+      "meeting_date": "2026-11-13",
+      "account": "Uranus",
+      "text": "Kickoff meeting with the account Uranus, held on 13 November 2026 (13.11.2026). Participants: on the customer side, Sven and Aiko from Uranus; on the Cinemo side, Andrii and Paul. Main topic of the meeting: Uranus wants to integrate Cinemo's media framework into their new platform. The timeline for this integration is tight, and the SOP (Start of Production) milestone is set for the end of 2027, which leaves limited time for planning, integration and testing. Next steps agreed during the meeting: (1) Uranus (Sven / Aiko - the individual contact was not specified in the raw notes) will share the documentation for their new platform with Cinemo. (2) Paul (Cinemo) will prepare a rough integration plan and deliver it by 27 November 2026 (27.11.2026).",
+      "action_items": [
          {
-            "assignee":"Pieter",
-            "text":"send video + logs"
+            "assignee": "N/A",
+            "text": "Uranus (Sven / Aiko, customer side - specific person not named in the notes) shares the documentation for their new platform with Cinemo."
          },
          {
-            "assignee":"QA",
-            "text":"review issue asap"
+            "assignee": "Paul",
+            "text": "Prepare a rough integration plan for integrating the Cinemo media framework into the Uranus platform and deliver it by 27 November 2026."
          }
       ]
    },
    {
-      "title":"Uranus Kickoff",
-      "meeting_date":"1311-11-20",
-      "account":"Uranus",
-      "text":"Uranus wants to integrate our media framework into their new platform. Timeline is tight, SOP is end of 2027.",
-      "action_items":[
+      "title": "Mars - status call",
+      "meeting_date": "2026-11-17",
+      "account": "Mars",
+      "text": "Call with the account Mars, held on the 17th of November. No year was given in the raw notes, so 2026 is assumed for the meeting date.\n\nTopics discussed:\n\n1) BT stuttering - the stuttering problem concerning BT was raised as the main technical topic. The logs that were needed for the investigation have now been received, and Andrii is currently looking at them in order to analyze and diagnose the cause of the stuttering.\n\n2) Podcast approval - the podcasts are still not approved on their side (i.e. on the Mars side). The approval has therefore not yet been completed and this remains an open item.\n\nOpen questions: what the logs show regarding the BT stuttering and when it will be resolved, and what exactly is still pending on the Mars side for the podcast approval (and when that approval is expected).\n\nNext steps / action items (also listed separately): Andrii is to review the received logs and investigate the BT stuttering issue; in addition, the podcast approval on the Mars side needs to be followed up on, although no assignee was recorded for that task.",
+      "action_items": [
          {
-            "assignee":"Uranus",
-            "text":"Shares the platform docs"
+            "assignee": "Andrii",
+            "text": "Review the received logs and investigate the BT stuttering issue."
          },
          {
-            "assignee":"Paul",
-            "text":"Prepares a rough integration plan by 27.11."
+            "assignee": "N/A",
+            "text": "Follow up on the podcast approval, which is still not approved on the Mars side."
          }
       ]
    },
    {
-      "title":"Meeting Minutes",
-      "meeting_date":"2026-11-17",
-      "account":"Mars",
-      "text":"call w/ Mars on the 17th (Nov)\nBT stuttering - logs received, Andrii looking at it. podcasts still not approved on their side.",
-      "action_items":[
+      "title": "Jupiter - rear seat specification update",
+      "meeting_date": "2026-11-19",
+      "account": "Jupiter",
+      "text": "Meeting about Jupiter held on 19 November 2026. The team finally received the rear seat specification from the customer. On review, the specification shows that the customer now wants 3 rear seat screens instead of the 2 screens that were originally assumed. Because the screen count has increased, this change affects the scope of work and invalidates the current estimate, so the estimate has to be revised. Two follow-up points came out of the discussion: (1) the effort for the new rear seat configuration needs to be re-estimated, and Paul will take care of this re-estimation and deliver it next week; (2) it needs to be clarified with Olga whether the 3rd screen is optional or mandatory, since this determines the actual scope and therefore the effort and cost of the work. No other topics, deadlines or open questions were raised in this meeting.",
+      "action_items": [
          {
-            "assignee":"Andrii",
-            "text":"Review BT stuttering logs"
+            "assignee": "Paul",
+            "text": "Re-estimate the effort for the rear seat configuration with 3 screens instead of 2, and deliver the updated estimate next week (by the week following the 19 November 2026 meeting)."
          },
          {
-            "assignee":"N/A",
-            "text":"Podcasts approval pending on Mars side"
+            "assignee": "N/A",
+            "text": "Ask Olga whether the 3rd rear seat screen is optional or mandatory."
          }
       ]
    },
    {
-      "title":"Meeting Minutes",
-      "meeting_date":"1911-12-20",
-      "account":"Jupiter",
-      "text":"Finally got the rear seat spec. Looks like they want 3 screens instead of 2, which changes the estimate.",
-      "action_items":[
+      "title": "Earth - test setup review",
+      "meeting_date": "2026-11-20",
+      "account": "Earth",
+      "text": "The meeting with Earth on 20 November 2026 focused on a comparison of the test setups that are currently in use. The different test setups were compared against each other during the call. As part of that comparison it turned out that one of the setups was running over a Wi-Fi hotspot (a mobile hotspot used as the network connection) instead of the intended/normal network connection. This was identified as the root cause of the observed delay: the latency/slowness was explained by the Wi-Fi hotspot, and no defect in the system under test itself was found. With the cause of the delay explained, the topic was resolved during the meeting and is now marked as closed. No open questions, no new deadlines and no further action items or next steps were recorded; there is nothing left to follow up on for this point.",
+      "action_items": []
+   },
+   {
+      "title": "Saturn - joint meeting with Venus",
+      "meeting_date": "2026-11-24",
+      "account": "Saturn",
+      "text": "Joint meeting on 24 November 2026 with Saturn and Venus attending together. The main reason the two accounts met jointly was that Saturn and Venus both use the same head unit supplier, so the team discussed the shared firmware issue together in one session instead of separately with each account. During that discussion it was noted that the Venus playlist sync bug also seems to be related to the same shared firmware problem, so it may have the same root cause. Andrii has the action item to check whether a single fix can cover both cases, i.e. whether one firmware fix addressing the shared head unit issue also resolves the Venus playlist sync bug and Saturn's related problem. Saturn has the action item to confirm the demo date; this action item is still open and the demo date has not been confirmed yet. There is no date scheduled for the next meeting yet, so a follow-up meeting still needs to be set up.",
+      "action_items": [
          {
-            "assignee":"Paul",
-            "text":"re-estimate effort -> Paul, next week"
+            "assignee": "Andrii",
+            "text": "Check whether one fix covers both the shared firmware issue and the Venus playlist sync bug."
          },
          {
-            "assignee":"Olga",
-            "text":"ask Olga whether the 3rd screen is optional"
-         }
-      ]
-   },
-   {
-      "title":"Meeting Minutes",
-      "meeting_date":"2026-11-20",
-      "account":"Earth",
-      "text":"Test setups compared, they were using wifi hotspot, that explains the delay. closed.",
-      "action_items":[
-         {
-            "assignee":"N/A",
-            "text":"Investigate and resolve the delay caused by WiFi hotspot usage in test setups."
-         }
-      ]
-   },
-   {
-      "title":"Saturn / Venus Joint Meeting",
-      "meeting_date":"2026-11-24",
-      "account":"Saturn",
-      "text":"Both use the same head unit supplier so we discussed the shared firmware issue together. Venus playlist sync bug seems related.",
-      "action_items":[
-         {
-            "assignee":"AI Andrii",
-            "text":"Check if one fix covers both (shared firmware issue and Venus playlist sync bug)"
-         },
-         {
-            "assignee":"AI Saturn",
-            "text":"Confirm demo date (still open)"
+            "assignee": "Saturn",
+            "text": "Confirm the demo date (still open, no date confirmed yet)."
          }
       ]
    }

@@ -11,3 +11,8 @@ model_list:
   litellm_params:
     model: ollama/inkling-2-mini:latest
     api_base: "http://192.168.1.49:11345"
+- model_name: orin
+  litellm_params:
+    model: openai/default
+    api_base: "http://hw-2333-orin:8080/v1"
+    api_key: "none"
