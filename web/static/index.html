@@ -16,10 +16,19 @@
     <section id="input-step" class="card">
       <h2>1. Raw MoM</h2>
       <label class="file-label">
-        Upload file (.txt, .md)
-        <input type="file" id="file-input" accept=".txt,.md,text/plain,text/markdown">
+        Upload a text file (.txt, .md) or a photo of handwritten notes (.jpg, .png, .webp)
+        <input type="file" id="file-input"
+               accept=".txt,.md,text/plain,text/markdown,image/jpeg,image/png,image/webp,image/gif">
       </label>
-      <label for="raw-text">…or paste the text</label>
+      <div id="image-box" class="image-box" hidden>
+        <img id="image-preview" alt="Uploaded handwritten MoM">
+        <div class="image-meta">
+          <span>The handwriting will be recognized first, then parsed. You can correct the
+            recognized text below and parse again.</span>
+          <button type="button" id="remove-image-btn">Remove image</button>
+        </div>
+      </div>
+      <label for="raw-text">…or paste the text (or paste an image)</label>
       <textarea id="raw-text" rows="10" placeholder="Paste meeting notes here"></textarea>
       <div class="actions">
         <button id="parse-btn" class="primary" type="button">
@@ -51,6 +60,12 @@
       <label>Minutes
         <textarea name="text" rows="6" required class="autogrow"></textarea>
       </label>
+
+      <details id="source-box" class="source-box" hidden>
+        <summary>Original handwritten notes</summary>
+        <img id="source-image" alt="Original handwritten MoM">
+        <pre id="source-text"></pre>
+      </details>
 
       <fieldset>
         <legend>Action items</legend>

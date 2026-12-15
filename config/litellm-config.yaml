@@ -16,3 +16,9 @@ model_list:
     model: openai/default
     api_base: "http://hw-2333-orin:8080/v1"
     api_key: "none"
+- model_name: vision
+  litellm_params:
+    model: ollama/qwen2.5vl:7b
+    api_base: "http://192.168.1.49:11345"
+  model_info:
+    supports_vision: true
