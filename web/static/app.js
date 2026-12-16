@@ -313,6 +313,7 @@ form.addEventListener("submit", async (e) => {
     const { id } = await api("/api/moms", { method: "POST", body: JSON.stringify(readForm()) });
     form.classList.remove("validated");
     resetAll();
+    showListView();
     showMessage(`Saved as note #${id}.`, "success");
   } catch (err) {
     showMessage(`Saving failed: ${err.message}`);
@@ -321,6 +322,115 @@ form.addEventListener("submit", async (e) => {
   }
 });
 
+// ---------- list view ----------
+
+const listView = $("#list-view");
+const addView = $("#add-view");
+const momList = $("#mom-list");
+const listStatus = $("#list-status");
+const searchInput = $("#search");
+const accountFilter = $("#account-filter");
+const momTemplate = $("#mom-item");
+
+let moms = [];
+
+function formatDate(iso) {
+  const d = new Date(`${iso}T00:00:00`);
+  return isNaN(d) ? iso : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+}
+
+function renderMom(mom) {
+  const el = momTemplate.content.firstElementChild.cloneNode(true);
+  el.querySelector(".mom-date").textContent = formatDate(mom.meeting_date);
+  el.querySelector(".mom-title").textContent = mom.title;
+  el.querySelector(".mom-account").textContent = mom.account;
+  const n = mom.action_items.length;
+  el.querySelector(".mom-ai-count").textContent = n ? `${n} action item${n > 1 ? "s" : ""}` : "";
+  el.querySelector(".mom-text").textContent = mom.text;
+  const list = el.querySelector(".mom-ai");
+  for (const ai of mom.action_items) {
+    const li = document.createElement("li");
+    const who = document.createElement("strong");
+    who.textContent = ai.assignee;
+    li.append(who, `: ${ai.text}`);
+    list.append(li);
+  }
+  if (!n) {
+    el.querySelector("h3").remove();
+    list.remove();
+  }
+  return el;
+}
+
+function matches(mom, query, account) {
+  if (account && mom.account !== account) return false;
+  if (!query) return true;
+  const haystack = [mom.title, mom.account, mom.text, ...mom.action_items.flatMap((ai) => [ai.assignee, ai.text])]
+    .join("\n")
+    .toLowerCase();
+  return haystack.includes(query);
+}
+
+function renderList() {
+  const query = searchInput.value.trim().toLowerCase();
+  const shown = moms.filter((m) => matches(m, query, accountFilter.value));
+  momList.replaceChildren(...shown.map(renderMom));
+  listStatus.hidden = shown.length > 0;
+  listStatus.textContent = moms.length
+    ? "No MoMs match the filter."
+    : "No MoMs yet. Use “+ Add MoM” to add the first one.";
+}
+
+async function loadMoms() {
+  listStatus.hidden = false;
+  listStatus.textContent = "Loading…";
+  try {
+    moms = await api("/api/moms");
+  } catch (err) {
+    moms = [];
+    momList.replaceChildren();
+    listStatus.textContent = "";
+    showMessage(`Could not load MoMs: ${err.message}`);
+    return;
+  }
+  renderList();
+}
+
+searchInput.addEventListener("input", renderList);
+accountFilter.addEventListener("change", renderList);
+
+function showListView() {
+  addView.hidden = true;
+  listView.hidden = false;
+  $("#add-mom-btn").hidden = false;
+  $("#back-btn").hidden = true;
+  loadMoms();
+}
+
+function showAddView() {
+  clearMessage();
+  listView.hidden = true;
+  addView.hidden = false;
+  $("#add-mom-btn").hidden = true;
+  $("#back-btn").hidden = false;
+  rawText.focus();
+}
+
+$("#add-mom-btn").addEventListener("click", showAddView);
+
+$("#back-btn").addEventListener("click", () => {
+  const dirty = !form.hidden || rawText.value.trim() || pendingImage;
+  if (dirty && !confirm("Discard the MoM you are adding?")) return;
+  clearMessage();
+  resetAll();
+  showListView();
+});
+
 // ---------- init ----------
 
-loadAccounts().catch((err) => showMessage(`Could not load accounts: ${err.message}`));
+loadAccounts()
+  .then(() => {
+    for (const name of accounts) accountFilter.add(new Option(name, name));
+  })
+  .catch((err) => showMessage(`Could not load accounts: ${err.message}`));
+showListView();

@@ -87,6 +87,15 @@ def recognize_mom(req: RecognizeRequest) -> dict:
     return {"text": text}
 
 
+class MomRecord(Mom):
+    id: int
+
+
+@app.get("/api/moms")
+def list_moms() -> list[MomRecord]:
+    return db.list_moms()
+
+
 @app.post("/api/moms")
 def save_mom(mom: Mom) -> dict:
     try:
