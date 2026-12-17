@@ -7,6 +7,8 @@ model_list:
   litellm_params:
     model: ollama/nomic-embed-text:latest
     api_base: "http://192.168.1.49:11345"
+    # The OpenAI SDK always sends encoding_format, which ollama rejects.
+    drop_params: true
 - model_name: inkling
   litellm_params:
     model: ollama/inkling-2-mini:latest

@@ -14,11 +14,13 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ValidationError
+from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 from sqlalchemy.exc import NoResultFound
 
 from agent.mom_recognizer import MomRecognizer
 from agent.note_parser import MomParser
 from manager.db_manager import DbManager
+from manager.vector_store import VectorStore
 from models.data_structures import Mom
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -26,6 +28,7 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 db = DbManager()
 parser = MomParser(accounts=db.get_accounts())
 recognizer = MomRecognizer()
+vector_store = VectorStore()
 
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 DATA_URL_RE = re.compile(r"^data:(?P<mime>image/[\w.+-]+);base64,(?P<data>.+)$", re.DOTALL)
@@ -103,3 +106,37 @@ def save_mom(mom: Mom) -> dict:
     except NoResultFound:
         raise HTTPException(status_code=400, detail=f"Unknown account: {mom.account!r}")
     return {"id": note_id}
+
+
+@app.post("/api/qdrant/sync")
+def sync_qdrant() -> dict:
+    """Index all saved MoMs in Qdrant (replacing their previous chunks)."""
+    try:
+        return vector_store.sync(db.list_moms())
+    except openai.OpenAIError as e:
+        raise HTTPException(status_code=502, detail=f"Embedding request failed: {e}")
+    except (UnexpectedResponse, ResponseHandlingException) as e:
+        raise HTTPException(status_code=502, detail=f"Qdrant request failed: {e}")
+
+
+class SearchHit(BaseModel):
+    id: int  # note id
+    score: float
+    chunk: str  # the best-matching part of the MoM
+    chunk_count: int  # > 1 if the MoM was split
+
+
+@app.get("/api/search")
+def search_moms(q: str, account: str | None = None, limit: int = 5) -> list[SearchHit]:
+    """Semantic search over the MoMs indexed in Qdrant."""
+    if not q.strip():
+        raise HTTPException(status_code=400, detail="Search query is empty")
+    try:
+        hits = vector_store.search(q.strip(), limit=limit, account=account or None)
+    except openai.OpenAIError as e:
+        raise HTTPException(status_code=502, detail=f"Embedding request failed: {e}")
+    except (UnexpectedResponse, ResponseHandlingException) as e:
+        raise HTTPException(status_code=502, detail=f"Qdrant request failed: {e}")
+    return [SearchHit(
+        id=h.payload["note_id"], score=h.score, chunk=h.payload["text"], chunk_count=h.payload["chunk_count"],
+    ) for h in hits]

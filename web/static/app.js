@@ -333,13 +333,17 @@ const accountFilter = $("#account-filter");
 const momTemplate = $("#mom-item");
 
 let moms = [];
+// Semantic search results: null, or { query, account, hits: [{id, score, chunk, chunk_count}] }.
+let semantic = null;
+// Bumped on every semantic search, so a slow, outdated response is ignored.
+let searchSeq = 0;
 
 function formatDate(iso) {
   const d = new Date(`${iso}T00:00:00`);
   return isNaN(d) ? iso : d.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
 }
 
-function renderMom(mom) {
+function renderMom(mom, hit = null) {
   const el = momTemplate.content.firstElementChild.cloneNode(true);
   el.querySelector(".mom-date").textContent = formatDate(mom.meeting_date);
   el.querySelector(".mom-title").textContent = mom.title;
@@ -359,6 +363,17 @@ function renderMom(mom) {
     el.querySelector("h3").remove();
     list.remove();
   }
+  if (hit) {
+    const score = el.querySelector(".mom-score");
+    score.textContent = hit.score.toFixed(2);
+    score.hidden = false;
+    // Only a split MoM has a best-matching part worth pointing out.
+    if (hit.chunk_count > 1) {
+      const match = el.querySelector(".mom-match");
+      match.textContent = hit.chunk;
+      match.hidden = false;
+    }
+  }
   return el;
 }
 
@@ -372,13 +387,64 @@ function matches(mom, query, account) {
 }
 
 function renderList() {
+  const searchInfo = $("#search-info");
+  searchInfo.hidden = !semantic;
+  if (semantic) {
+    const byId = new Map(moms.map((m) => [m.id, m]));
+    // Hits for notes deleted since the last "Add to Qdrant" are skipped.
+    const shown = semantic.hits.filter((h) => byId.has(h.id));
+    momList.replaceChildren(...shown.map((h) => renderMom(byId.get(h.id), h)));
+    const scope = semantic.account ? ` in ${semantic.account}` : "";
+    searchInfo.firstElementChild.textContent =
+      `Closest in meaning to “${semantic.query}”${scope}, best first:`;
+    listStatus.hidden = shown.length > 0;
+    listStatus.textContent = "Nothing found. Have the MoMs been added to Qdrant?";
+    return;
+  }
   const query = searchInput.value.trim().toLowerCase();
   const shown = moms.filter((m) => matches(m, query, accountFilter.value));
-  momList.replaceChildren(...shown.map(renderMom));
+  momList.replaceChildren(...shown.map((m) => renderMom(m)));
   listStatus.hidden = shown.length > 0;
   listStatus.textContent = moms.length
-    ? "No MoMs match the filter."
+    ? "No MoMs match the filter. Press Enter to search by meaning instead."
     : "No MoMs yet. Use “+ Add MoM” to add the first one.";
+}
+
+function setSearchBusy(busy) {
+  const btn = $("#search-btn");
+  btn.disabled = busy;
+  btn.querySelector(".spinner").hidden = !busy;
+}
+
+async function semanticSearch() {
+  const query = searchInput.value.trim();
+  if (!query) {
+    clearSearch();
+    return;
+  }
+  clearMessage();
+  const account = accountFilter.value;
+  const seq = ++searchSeq;
+  setSearchBusy(true);
+  try {
+    const params = new URLSearchParams({ q: query });
+    if (account) params.set("account", account);
+    const hits = await api(`/api/search?${params}`);
+    if (seq !== searchSeq) return;
+    semantic = { query, account, hits };
+    renderList();
+  } catch (err) {
+    if (seq === searchSeq) showMessage(`Search failed: ${err.message}`);
+  } finally {
+    if (seq === searchSeq) setSearchBusy(false);
+  }
+}
+
+function clearSearch() {
+  searchSeq++;
+  setSearchBusy(false);
+  semantic = null;
+  renderList();
 }
 
 async function loadMoms() {
@@ -396,8 +462,46 @@ async function loadMoms() {
   renderList();
 }
 
-searchInput.addEventListener("input", renderList);
-accountFilter.addEventListener("change", renderList);
+const qdrantBtn = $("#qdrant-btn");
+qdrantBtn.addEventListener("click", async () => {
+  clearMessage();
+  qdrantBtn.disabled = true;
+  qdrantBtn.querySelector(".spinner").hidden = false;
+  qdrantBtn.querySelector(".label").textContent = "Adding to Qdrant…";
+  try {
+    const { moms: n, chunks } = await api("/api/qdrant/sync", { method: "POST" });
+    showMessage(`Added ${n} MoM${n === 1 ? "" : "s"} to Qdrant (${chunks} chunk${chunks === 1 ? "" : "s"}).`, "success");
+  } catch (err) {
+    showMessage(`Adding to Qdrant failed: ${err.message}`);
+  } finally {
+    qdrantBtn.disabled = false;
+    qdrantBtn.querySelector(".spinner").hidden = true;
+    qdrantBtn.querySelector(".label").textContent = "Add to Qdrant";
+  }
+});
+
+$("#search-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  semanticSearch();
+});
+
+// Editing the query goes back to plain word filtering until the next Enter.
+searchInput.addEventListener("input", () => {
+  if (semantic) clearSearch();
+  else renderList();
+});
+
+// A changed account re-runs the semantic search, or re-filters the list.
+accountFilter.addEventListener("change", () => {
+  if (semantic) semanticSearch();
+  else renderList();
+});
+
+$("#clear-search-btn").addEventListener("click", () => {
+  searchInput.value = "";
+  clearSearch();
+  searchInput.focus();
+});
 
 function showListView() {
   addView.hidden = true;

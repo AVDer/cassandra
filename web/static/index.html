@@ -18,12 +18,26 @@
 
     <!-- List view (start page) -->
     <section id="list-view">
-      <div class="list-toolbar">
-        <input type="search" id="search" placeholder="Filter by title, account, text or assignee">
+      <form id="search-form" class="list-toolbar">
+        <input type="search" id="search"
+               placeholder="Type to filter, press Enter for semantic search"
+               title="Typing filters the list by words. Enter / Search asks Qdrant for the MoMs closest in meaning.">
         <select id="account-filter">
           <option value="">All accounts</option>
         </select>
-      </div>
+        <button id="search-btn" type="submit">
+          <span class="spinner" hidden></span>
+          <span class="label">Search</span>
+        </button>
+        <button id="qdrant-btn" type="button" title="Embed all saved MoMs and store them in Qdrant">
+          <span class="spinner" hidden></span>
+          <span class="label">Add to Qdrant</span>
+        </button>
+      </form>
+      <p id="search-info" class="search-info" hidden>
+        <span></span>
+        <button type="button" id="clear-search-btn">Show all</button>
+      </p>
       <p id="list-status" class="muted">Loading…</p>
       <div id="mom-list" class="mom-list"></div>
     </section>
@@ -113,8 +127,10 @@
         <span class="mom-title"></span>
         <span class="mom-account badge"></span>
         <span class="mom-ai-count muted"></span>
+        <span class="mom-score badge" hidden title="Semantic similarity to the search query"></span>
       </summary>
       <div class="mom-body">
+        <blockquote class="mom-match" hidden></blockquote>
         <p class="mom-text"></p>
         <h3>Action items</h3>
         <ul class="mom-ai"></ul>
