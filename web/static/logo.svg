@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="212 242 600 540" role="img" aria-label="NoteConvert, meeting notes converter">
+    <defs>
+      <linearGradient id="nc-page" gradientUnits="userSpaceOnUse" x1="395" y1="273" x2="629" y2="590"><stop offset="0" stop-color="#213ca8"/><stop offset="0.25" stop-color="#1c5ab2"/><stop offset="0.52" stop-color="#14a9d0"/><stop offset="0.73" stop-color="#3f86d6"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+      <linearGradient id="nc-text" gradientUnits="userSpaceOnUse" x1="435" y1="0" x2="589" y2="0"><stop offset="0" stop-color="#213ca8"/><stop offset="1" stop-color="#14a9d0"/></linearGradient>
+      <linearGradient id="nc-wave" gradientUnits="userSpaceOnUse" x1="335" y1="0" x2="690" y2="0"><stop offset="0" stop-color="#1c5ab2"/><stop offset="0.42" stop-color="#14a9d0"/><stop offset="0.66" stop-color="#3f86d6"/><stop offset="1" stop-color="#6657e0"/></linearGradient>
+    </defs>
+    <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="url(#nc-page)">
+        <path d="M395 424V297a24 24 0 0 1 24-24H568L629 336V448"/>
+        <path d="M395 498V567a24 24 0 0 0 24 24H605a24 24 0 0 0 24-24V514"/>
+        <path d="M566 273V312a24 24 0 0 0 24 24H629"/>
+      </g>
+      <path stroke="url(#nc-text)" d="M435 334.5H526M435 369.5H589"/>
+      <g stroke="url(#nc-wave)">
+        <path d="M335 471H388C410 471 404 442 417 442C430 442 426 501 439 501C454 501 450 405 465 405C480 405 474 534 489 534C503 534 499 450 513 450C522 450 520 482 540 482C565 482 590 446 590 428C590 414 570 414 559 434C543 462 545 505 577 505C620 505 665 455 688 420"/>
+        <path d="M655 427L690 419L686 455"/>
+      </g>
+    </g>
+    <g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">
+      <text x="236" y="711" font-size="94" font-weight="700" fill="#10245c" textLength="207" lengthAdjust="spacingAndGlyphs">Note</text>
+      <text x="447" y="711" font-size="94" fill="#12a1bb" textLength="342" lengthAdjust="spacingAndGlyphs">Convert</text>
+      <text x="301" y="757" font-size="28" fill="#10245c" textLength="422">MEETING NOTES CONVERTER</text>
+    </g>
+</svg>

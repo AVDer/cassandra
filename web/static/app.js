@@ -183,22 +183,57 @@ function clearImage() {
 $("#remove-image-btn").addEventListener("click", () => {
   clearImage();
   fileInput.value = "";
+  setFileName("");
 });
 
-fileInput.addEventListener("change", () => {
-  const file = fileInput.files[0];
-  if (!file) return;
+function setFileName(name) {
+  $("#file-name").textContent = name || "Drop a file here, or click to choose one";
+}
+
+function handleFile(file) {
+  clearMessage();
   if (file.type.startsWith("image/")) {
+    setFileName(file.name);
     setImage(file);
     return;
   }
+  // Dropped files bypass the input's "accept" filter.
+  if (!file.type.startsWith("text/") && !/\.(txt|md)$/i.test(file.name)) {
+    showMessage(`"${file.name}" is not supported. Use a .txt or .md file, or an image.`);
+    return;
+  }
   clearImage();
+  setFileName(file.name);
   const reader = new FileReader();
   reader.onload = () => {
     rawText.value = reader.result;
   };
   reader.onerror = () => showMessage(`Could not read file: ${reader.error}`);
   reader.readAsText(file);
+}
+
+fileInput.addEventListener("change", () => {
+  if (fileInput.files[0]) handleFile(fileInput.files[0]);
+});
+
+// Files can be dropped anywhere on the input card, not just on the dashed box.
+const dropzone = $("#dropzone");
+inputStep.addEventListener("dragover", (e) => {
+  if (!e.dataTransfer.types.includes("Files")) return;
+  e.preventDefault();
+  dropzone.classList.add("dragging");
+});
+inputStep.addEventListener("dragleave", (e) => {
+  if (!inputStep.contains(e.relatedTarget)) dropzone.classList.remove("dragging");
+});
+inputStep.addEventListener("drop", (e) => {
+  if (!e.dataTransfer.types.includes("Files")) return;
+  e.preventDefault();
+  dropzone.classList.remove("dragging");
+  const file = e.dataTransfer.files[0];
+  if (!file || parseBtn.disabled) return;
+  fileInput.value = "";
+  handleFile(file);
 });
 
 rawText.addEventListener("paste", (e) => {
@@ -206,6 +241,7 @@ rawText.addEventListener("paste", (e) => {
   if (!file) return;
   e.preventDefault();
   fileInput.value = "";
+  setFileName("");
   setImage(file);
 });
 
@@ -232,8 +268,7 @@ parseBtn.addEventListener("click", async () => {
     const text = rawText.value.trim();
     const mom = await api("/api/parse", { method: "POST", body: JSON.stringify({ text }) });
     fillForm(mom, text);
-    inputStep.hidden = true;
-    form.hidden = false;
+    showStep(2);
   } catch (err) {
     const hint = step === "Parsing" && sourceImage
       ? " You can correct the recognized text and parse again." : "";
@@ -244,6 +279,15 @@ parseBtn.addEventListener("click", async () => {
 });
 
 // ---------- step 2: review ----------
+
+function showStep(n) {
+  inputStep.hidden = n !== 1;
+  form.hidden = n !== 2;
+  [...$("#steps").children].forEach((li, i) => {
+    if (i + 1 === n) li.setAttribute("aria-current", "step");
+    else li.removeAttribute("aria-current");
+  });
+}
 
 function fillSource(rawMom) {
   sourceBox.hidden = !sourceImage;
@@ -287,10 +331,10 @@ function resetAll() {
   accountHint.hidden = true;
   rawText.value = "";
   fileInput.value = "";
+  setFileName("");
   clearImage();
   fillSource("");
-  form.hidden = true;
-  inputStep.hidden = false;
+  showStep(1);
 }
 
 $("#discard-btn").addEventListener("click", () => {
@@ -350,13 +394,16 @@ function renderMom(mom, hit = null) {
   el.querySelector(".mom-account").textContent = mom.account;
   const n = mom.action_items.length;
   el.querySelector(".mom-ai-count").textContent = n ? `${n} action item${n > 1 ? "s" : ""}` : "";
+  el.querySelector(".mom-preview").textContent = mom.text;
   el.querySelector(".mom-text").textContent = mom.text;
   const list = el.querySelector(".mom-ai");
   for (const ai of mom.action_items) {
     const li = document.createElement("li");
     const who = document.createElement("strong");
     who.textContent = ai.assignee;
-    li.append(who, `: ${ai.text}`);
+    const what = document.createElement("span");
+    what.textContent = ai.text;
+    li.append(who, what);
     list.append(li);
   }
   if (!n) {
@@ -504,6 +551,7 @@ $("#clear-search-btn").addEventListener("click", () => {
 });
 
 function showListView() {
+  $("#page-title").textContent = "Meeting minutes";
   addView.hidden = true;
   listView.hidden = false;
   $("#add-mom-btn").hidden = false;
@@ -513,6 +561,7 @@ function showListView() {
 
 function showAddView() {
   clearMessage();
+  $("#page-title").textContent = "Add meeting minutes";
   listView.hidden = true;
   addView.hidden = false;
   $("#add-mom-btn").hidden = true;

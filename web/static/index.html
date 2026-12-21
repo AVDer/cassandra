@@ -3,33 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cassandra MoM</title>
+  <title>NoteConvert</title>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main>
-    <header class="page-header">
-      <h1>Meeting minutes</h1>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="NoteConvert, home">
+        <svg class="brand-mark" viewBox="324 254 380 350" aria-hidden="true">
+    <defs>
+      <linearGradient id="nc-page" gradientUnits="userSpaceOnUse" x1="395" y1="273" x2="629" y2="590"><stop offset="0" class="g-navy"/><stop offset="0.25" class="g-blue"/><stop offset="0.52" class="g-cyan"/><stop offset="0.73" class="g-sky"/><stop offset="1" class="g-violet"/></linearGradient>
+      <linearGradient id="nc-text" gradientUnits="userSpaceOnUse" x1="435" y1="0" x2="589" y2="0"><stop offset="0" class="g-navy"/><stop offset="1" class="g-cyan"/></linearGradient>
+      <linearGradient id="nc-wave" gradientUnits="userSpaceOnUse" x1="335" y1="0" x2="690" y2="0"><stop offset="0" class="g-blue"/><stop offset="0.42" class="g-cyan"/><stop offset="0.66" class="g-sky"/><stop offset="1" class="g-violet-soft"/></linearGradient>
+    </defs>
+    <g fill="none" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="url(#nc-page)">
+        <path d="M395 424V297a24 24 0 0 1 24-24H568L629 336V448"/>
+        <path d="M395 498V567a24 24 0 0 0 24 24H605a24 24 0 0 0 24-24V514"/>
+        <path d="M566 273V312a24 24 0 0 0 24 24H629"/>
+      </g>
+      <path stroke="url(#nc-text)" d="M435 334.5H526M435 369.5H589"/>
+      <g stroke="url(#nc-wave)">
+        <path d="M335 471H388C410 471 404 442 417 442C430 442 426 501 439 501C454 501 450 405 465 405C480 405 474 534 489 534C503 534 499 450 513 450C522 450 520 482 540 482C565 482 590 446 590 428C590 414 570 414 559 434C543 462 545 505 577 505C620 505 665 455 688 420"/>
+        <path d="M655 427L690 419L686 455"/>
+      </g>
+    </g>
+        </svg>
+        <span class="brand-name"><b>Note</b>Convert</span>
+      </a>
       <button id="add-mom-btn" class="primary" type="button">+ Add MoM</button>
       <button id="back-btn" type="button" hidden>← Back to list</button>
-    </header>
+    </div>
+  </header>
 
-    <div id="message" class="message" hidden></div>
+  <main>
+    <h1 id="page-title">Meeting minutes</h1>
+
+    <div id="message" class="message" role="status" hidden></div>
 
     <!-- List view (start page) -->
     <section id="list-view">
       <form id="search-form" class="list-toolbar">
-        <input type="search" id="search"
+        <input type="search" id="search" aria-label="Search MoMs"
                placeholder="Type to filter, press Enter for semantic search"
                title="Typing filters the list by words. Enter / Search asks Qdrant for the MoMs closest in meaning.">
-        <select id="account-filter">
+        <select id="account-filter" aria-label="Filter by account">
           <option value="">All accounts</option>
         </select>
         <button id="search-btn" type="submit">
           <span class="spinner" hidden></span>
           <span class="label">Search</span>
         </button>
-        <button id="qdrant-btn" type="button" title="Embed all saved MoMs and store them in Qdrant">
+        <button id="qdrant-btn" class="quiet" type="button" title="Embed all saved MoMs and store them in Qdrant">
           <span class="spinner" hidden></span>
           <span class="label">Add to Qdrant</span>
         </button>
@@ -45,11 +72,17 @@
     <!-- Add view -->
     <div id="add-view" hidden>
 
+    <ol class="steps" id="steps">
+      <li aria-current="step">Add notes</li>
+      <li>Review and save</li>
+    </ol>
+
     <!-- Step 1: input -->
     <section id="input-step" class="card">
-      <h2>1. Raw MoM</h2>
-      <label class="file-label">
-        Upload a text file (.txt, .md) or a photo of handwritten notes (.jpg, .png, .webp)
+      <label class="dropzone" id="dropzone">
+        <svg class="dropzone-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg>
+        <span class="dropzone-title" id="file-name">Drop a file here, or click to choose one</span>
+        <span class="dropzone-hint">Text (.txt, .md) or a photo of handwritten notes (.jpg, .png, .webp)</span>
         <input type="file" id="file-input"
                accept=".txt,.md,text/plain,text/markdown,image/jpeg,image/png,image/webp,image/gif">
       </label>
@@ -61,7 +94,7 @@
           <button type="button" id="remove-image-btn">Remove image</button>
         </div>
       </div>
-      <label for="raw-text">…or paste the text (or paste an image)</label>
+      <label for="raw-text">Or paste the text, or an image</label>
       <textarea id="raw-text" rows="10" placeholder="Paste meeting notes here"></textarea>
       <div class="actions">
         <button id="parse-btn" class="primary" type="button">
@@ -73,8 +106,6 @@
 
     <!-- Step 2: review -->
     <form id="review-form" class="card" hidden novalidate>
-      <h2>2. Review &amp; edit</h2>
-
       <div class="grid">
         <label>Title
           <input type="text" name="title" required>
@@ -124,10 +155,16 @@
     <details class="mom card">
       <summary>
         <span class="mom-date"></span>
-        <span class="mom-title"></span>
-        <span class="mom-account badge"></span>
-        <span class="mom-ai-count muted"></span>
-        <span class="mom-score badge" hidden title="Semantic similarity to the search query"></span>
+        <span class="mom-main">
+          <span class="mom-title"></span>
+          <span class="mom-preview"></span>
+        </span>
+        <span class="mom-meta">
+          <span class="mom-score badge" hidden title="Semantic similarity to the search query"></span>
+          <span class="mom-ai-count"></span>
+          <span class="mom-account badge"></span>
+        </span>
+        <svg class="chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>
       </summary>
       <div class="mom-body">
         <blockquote class="mom-match" hidden></blockquote>
@@ -140,9 +177,9 @@
 
   <template id="ai-row">
     <tr>
-      <td><input type="text" name="assignee" required></td>
-      <td><textarea name="ai_text" rows="1" required class="autogrow"></textarea></td>
-      <td><button type="button" class="remove" title="Remove">✕</button></td>
+      <td><input type="text" name="assignee" aria-label="Assignee" required></td>
+      <td><textarea name="ai_text" aria-label="Action" rows="1" required class="autogrow"></textarea></td>
+      <td><button type="button" class="remove" title="Remove" aria-label="Remove action item">✕</button></td>
     </tr>
   </template>
 
