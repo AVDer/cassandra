@@ -66,8 +66,13 @@ class VectorStore:
 
     def __init__(self):
         dotenv.load_dotenv()
-        self.llm = OpenAI(base_url="http://localhost:4000", api_key=os.getenv("LITELLM_MASTER_KEY"))
-        self.qdrant = QdrantClient(url="http://localhost:6333", api_key=os.getenv("QDRANT_API_KEY"))
+        # Inside docker compose these point at the litellm and qdrant services.
+        self.llm = OpenAI(
+            base_url=os.getenv("LITELLM_URL", "http://localhost:4000"), api_key=os.getenv("LITELLM_MASTER_KEY"),
+        )
+        self.qdrant = QdrantClient(
+            url=os.getenv("QDRANT_URL", "http://localhost:6333"), api_key=os.getenv("QDRANT_API_KEY"),
+        )
 
     def _embed(self, texts: list[str]) -> list[list[float]]:
         resp = self.llm.embeddings.create(model=self.EMBED_MODEL, input=texts)

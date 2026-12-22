@@ -24,3 +24,23 @@ services:
       QDRANT__SERVICE__API_KEY: ${QDRANT_API_KEY}
     volumes:
       - ./data/qdrant:/qdrant/storage
+
+  # MCP server for semantic search over MoMs (vector_mcp/server.py). The web app and
+  # assistants reach Qdrant only through it. No auth, so it is published on localhost only.
+  mom-mcp:
+    build:
+      context: .
+      dockerfile: vector_mcp/Dockerfile
+    container_name: mom-mcp
+    restart: unless-stopped
+    depends_on: [litellm, qdrant]
+    ports:
+      - "127.0.0.1:8001:8001"
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY}
+      QDRANT_API_KEY: ${QDRANT_API_KEY}
+      LITELLM_URL: http://litellm:4000
+      QDRANT_URL: http://qdrant:6333
+    volumes:
+      # Read by sync_moms, to index every saved MoM.
+      - ./data/work.db:/app/data/work.db

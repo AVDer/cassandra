@@ -14,13 +14,12 @@ from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ValidationError
-from qdrant_client.http.exceptions import ResponseHandlingException, UnexpectedResponse
 from sqlalchemy.exc import NoResultFound
 
 from agent.mom_recognizer import MomRecognizer
 from agent.note_parser import MomParser
+from manager import mom_search_client
 from manager.db_manager import DbManager
-from manager.vector_store import VectorStore
 from models.data_structures import Mom
 
 STATIC_DIR = Path(__file__).resolve().parent / "static"
@@ -28,7 +27,6 @@ STATIC_DIR = Path(__file__).resolve().parent / "static"
 db = DbManager()
 parser = MomParser(accounts=db.get_accounts())
 recognizer = MomRecognizer()
-vector_store = VectorStore()
 
 MAX_IMAGE_BYTES = 20 * 1024 * 1024
 DATA_URL_RE = re.compile(r"^data:(?P<mime>image/[\w.+-]+);base64,(?P<data>.+)$", re.DOTALL)
@@ -108,15 +106,22 @@ def save_mom(mom: Mom) -> dict:
     return {"id": note_id}
 
 
-@app.post("/api/qdrant/sync")
-def sync_qdrant() -> dict:
-    """Index all saved MoMs in Qdrant (replacing their previous chunks)."""
+async def call_search_tool(name: str, arguments: dict | None = None) -> dict:
+    """Call a tool of the MoM search MCP server, mapping its failures to HTTP 502."""
     try:
-        return vector_store.sync(db.list_moms())
-    except openai.OpenAIError as e:
-        raise HTTPException(status_code=502, detail=f"Embedding request failed: {e}")
-    except (UnexpectedResponse, ResponseHandlingException) as e:
-        raise HTTPException(status_code=502, detail=f"Qdrant request failed: {e}")
+        return await mom_search_client.call_tool(name, arguments)
+    except mom_search_client.ToolError as e:
+        raise HTTPException(status_code=502, detail=str(e))
+    except mom_search_client.McpUnavailable as e:
+        raise HTTPException(
+            status_code=502, detail=f"Search service (MCP) is not reachable. Is mom-mcp running? ({e})",
+        )
+
+
+@app.post("/api/qdrant/sync")
+async def sync_qdrant() -> dict:
+    """Index all saved MoMs in Qdrant (replacing their previous chunks), through the MCP server."""
+    return await call_search_tool("sync_moms")
 
 
 class SearchHit(BaseModel):
@@ -127,16 +132,14 @@ class SearchHit(BaseModel):
 
 
 @app.get("/api/search")
-def search_moms(q: str, account: str | None = None, limit: int = 5) -> list[SearchHit]:
-    """Semantic search over the MoMs indexed in Qdrant."""
+async def search_moms(q: str, account: str | None = None, limit: int = 5) -> list[SearchHit]:
+    """Semantic search over the MoMs indexed in Qdrant, through the MCP server."""
     if not q.strip():
         raise HTTPException(status_code=400, detail="Search query is empty")
-    try:
-        hits = vector_store.search(q.strip(), limit=limit, account=account or None)
-    except openai.OpenAIError as e:
-        raise HTTPException(status_code=502, detail=f"Embedding request failed: {e}")
-    except (UnexpectedResponse, ResponseHandlingException) as e:
-        raise HTTPException(status_code=502, detail=f"Qdrant request failed: {e}")
+    args = {"query": q.strip(), "limit": limit}
+    if account:
+        args["account"] = account
+    result = await call_search_tool("search_moms", args)
     return [SearchHit(
-        id=h.payload["note_id"], score=h.score, chunk=h.payload["text"], chunk_count=h.payload["chunk_count"],
-    ) for h in hits]
+        id=h["note_id"], score=h["score"], chunk=h["chunk"], chunk_count=h["chunk_count"],
+    ) for h in result["hits"]]

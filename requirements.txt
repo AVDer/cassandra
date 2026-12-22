@@ -7,3 +7,4 @@ fastapi==0.166.0
 uvicorn[standard]==0.56.0
 Faker==40.63.0
 lorem-text==3.0
+mcp==2.4.0
