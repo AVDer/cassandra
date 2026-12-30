@@ -226,4 +226,5 @@ __marimo__/
 data/qdrant/
 
 # Working database
+data/db/
 data/work.db

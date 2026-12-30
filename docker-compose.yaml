@@ -42,5 +42,6 @@ services:
       LITELLM_URL: http://litellm:4000
       QDRANT_URL: http://qdrant:6333
     volumes:
-      # Read by sync_moms, to index every saved MoM.
-      - ./data/work.db:/app/data/work.db
+      # Read by sync_moms, to index every saved MoM. A directory, not the DB file: Docker
+      # would create a directory in place of a missing file, and the DB is made on startup.
+      - ./data/db:/app/data/db

@@ -16,12 +16,12 @@ A local LLM extracts the title, meeting date, customer account, readable minutes
 ```text
 browser (web/static)  ──►  FastAPI (web/server.py)  ──►  LiteLLM proxy :4000  ──►  Ollama (local models)
                                     │
-                                    └──►  SQLite (data/work.db)
+                                    └──►  SQLite (data/db/work.db)
 ```
 
 - **LiteLLM** gives the app one OpenAI-compatible endpoint. Model aliases (`chat`, `inkling`, `local-embed`) are mapped to Ollama models in `config/litellm-config.yaml`.
 - **Parsing** uses structured output: the LLM fills the `Mom` Pydantic model in `models/data_structures.py` directly.
-- **Database:** `data/work.db` holds `accounts`, `notes` and `action_items`. The file is committed and is the source of truth for the schema.
+- **Database:** `data/db/work.db` holds `accounts`, `notes` and `action_items`. It is local data and gitignored. The schema is defined in `manager/db_schema.py` and created by Alembic migrations (`manager/migrations/`), which run on startup, so a missing DB is created empty. Seed the accounts with `scripts/feed_test_data.py`.
 
 ## Prerequisites
 
@@ -72,7 +72,7 @@ Open <http://localhost:8000>, then:
 2. **Review:** check and edit the extracted fields.
    - If the account couldn't be detected, it is highlighted and must be picked from the list.
    - Action items can be edited, added or removed.
-3. **Confirm & save:** the note and its action items are written to `data/work.db`.
+3. **Confirm & save:** the note and its action items are written to `data/db/work.db`.
 
 ### API
 

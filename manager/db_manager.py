@@ -1,20 +1,48 @@
-from sqlalchemy import create_engine, MetaData, Table, select, insert, delete
-
+import os
 import sys
 from pathlib import Path
+
+from alembic import command
+from alembic.config import Config
+from sqlalchemy import create_engine, inspect, select, insert, delete
+
 sys.path.append(str(Path(__file__).resolve().parent.parent))
+from manager import db_schema
 from models.data_structures import Mom
+
+MIGRATIONS_DIR = Path(__file__).resolve().parent / "migrations"
+BASELINE_REVISION = "0001"
+
 
 class DbManager:
 
-    DB_FILE = Path(__file__).resolve().parent.parent / "data" / "work.db"
+    # The DB is local data and not in git. CASSANDRA_DB overrides the path.
+    DB_FILE = Path(os.environ.get("CASSANDRA_DB")
+                   or Path(__file__).resolve().parent.parent / "data" / "db" / "work.db")
 
     def __init__(self):
-        self.engine = create_engine(f"sqlite:///{self.DB_FILE.as_posix()}")
-        self.metadata = MetaData()
-        self.accounts = Table("accounts", self.metadata, autoload_with=self.engine)
-        self.notes = Table("notes", self.metadata, autoload_with=self.engine)
-        self.action_items = Table("action_items", self.metadata, autoload_with=self.engine)
+        self.DB_FILE.parent.mkdir(parents=True, exist_ok=True)
+        self.engine = create_engine(self.database_url())
+        self.migrate()
+        self.accounts = db_schema.accounts
+        self.notes = db_schema.notes
+        self.action_items = db_schema.action_items
+
+    @classmethod
+    def database_url(cls) -> str:
+        return f"sqlite:///{cls.DB_FILE.as_posix()}"
+
+    def migrate(self):
+        """Create the DB if it is missing and upgrade it to the latest migration."""
+        config = Config()
+        config.set_main_option("script_location", MIGRATIONS_DIR.as_posix())
+        with self.engine.begin() as conn:
+            config.attributes["connection"] = conn
+            tables = set(inspect(conn).get_table_names())
+            if "accounts" in tables and "alembic_version" not in tables:
+                # A DB from before migrations existed: its schema is the baseline revision.
+                command.stamp(config, BASELINE_REVISION)
+            command.upgrade(config, "head")
 
     def get_accounts(self) -> list[str]:
         with self.engine.connect() as conn:

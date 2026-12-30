@@ -2,24 +2,30 @@ import json
 import os
 import random
 import sqlite3
+import sys
 
 from datetime import datetime, timedelta
 from faker import Faker
 from lorem_text import lorem
+from pathlib import Path
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from manager.db_manager import DbManager
 
 class TestDataFeeder:
 
-    DB_FILE = 'data/work.db'
+    DB_FILE = DbManager.DB_FILE
     NOTES_NUMBER = 100
 
     def __init__(self):
         self.accounts_number = 0
+        DbManager()  # creates the DB and its tables if they don't exist yet
 
     def clear_database(self):
         connection = sqlite3.connect(self.DB_FILE)
         cursor = connection.cursor()
 
-        tables = [table[0] for table in cursor.execute("SELECT name FROM sqlite_master WHERE type = 'table'")]
+        tables = [table[0] for table in cursor.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name != 'alembic_version'")]
 
         for table in tables:
             cursor.execute(f"DELETE from {table}")
